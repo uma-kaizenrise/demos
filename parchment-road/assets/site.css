@@ -1,0 +1,465 @@
+/* Parchment Road.
+   Three rules hold the look together.
+   One ink. Everything drawn or set is in --ink, and colour belongs to the paper.
+   Violet belongs to the date. --pad is the postmark, the bag that is yours and the focus ring.
+   Where paper meets paper there are perforations. No cards, shadows, rounded corners, gradients or icons. */
+
+@font-face { font-family: "Rozha One"; src: url(fonts/rozha-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Mukta"; src: url(fonts/mukta-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Mukta"; src: url(fonts/mukta-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  /* Grounds and inks */
+  --cover: #f4c21b;
+  --paper: #fdfcf6;
+  --ink: #2b1030;
+  --pad: #4b2aa6;
+  /* The paper of each stamp */
+  --rose: #f3aaa2;
+  --honey: #f2934a;
+  --kurinji: #a3c9ea;
+  --slope: #a9d3a2;
+  /* Space and timing */
+  --gut: clamp(20px, 3.2vw, 56px);
+  --air: clamp(72px, 9vw, 150px);
+  --hit: cubic-bezier(.2, .85, .25, 1);
+  --display: "Rozha One", Georgia, serif;
+  --text: "Mukta", system-ui, sans-serif;
+  --lead: clamp(17px, 1.35vw, 20px);
+  /* The faint second print a heading shows before it is pressed */
+  --ghost: rgb(43 16 48 / .3);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.cover [data-name] { visibility: hidden; }
+body { font-family: var(--text); font-size: 17px; line-height: 1.45; color: var(--ink); background: var(--cover); }
+a { color: inherit; text-decoration: none; }
+p { text-wrap: pretty; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 5.2vw, 92px); line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; }
+:focus-visible { outline: 3px solid var(--pad); outline-offset: 4px; }
+
+/* Hidden to the eye, still read aloud */
+.away { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.go { display: inline-block; flex: none; padding: 15px 26px; background: var(--ink); color: var(--cover); font-size: 19px; font-weight: 600; transition: background .15s; }
+.go:hover { background: var(--pad); color: #fff; }
+
+/* Movement. Everything arrives the way ink does, in one hit.
+   A heading is there from the start, a hair out of register, and one press sets it. */
+@keyframes press { from { text-shadow: .055em .045em 0 var(--ghost); translate: -.03em -.03em; } }
+@keyframes strike { 0% { opacity: 0; scale: 1.32; } 45% { opacity: 1; scale: .97; } 100% { opacity: 1; scale: 1; } }
+@keyframes give { 0%, 100% { scale: 1; } 40% { scale: .986; } }
+@keyframes draw { from { clip-path: inset(-20px 100% -20px -20px); } }
+
+.js .press:not(.in) { text-shadow: .055em .045em 0 var(--ghost); translate: -.03em -.03em; }
+.js .press.in { animation: press .26s var(--hit); }
+.js .strike:not(.in) { opacity: 0; }
+.js .strike.in { animation: strike .3s var(--hit); }
+
+/* Stamps. The sheet cuts through the middle of the outer ring of holes, which leaves a perforated edge. */
+.sheet { position: relative; display: block; flex: none; overflow: hidden; }
+.stamp { position: absolute; inset: -10px; padding: 28px 28px 10px; display: flex; flex-direction: column; background: var(--sheet, var(--paper)); }
+.stamp, .face {
+  --holes: radial-gradient(circle, #0000 6px, #000 6.6px) 0 0 / 20px 20px round, linear-gradient(#000 0 0) center / calc(100% - 40px) calc(100% - 40px) no-repeat;
+  -webkit-mask: var(--holes);
+  mask: var(--holes);
+}
+.stamp img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.issue { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 2px 13px; font-family: var(--display); font-size: 21px; line-height: 1.3; }
+
+/* The postmark is live type, so the date follows the roast days. */
+.mark { position: absolute; color: var(--pad); rotate: -9deg; overflow: visible; pointer-events: none; }
+.mark text, symbol text { font: 600 17px var(--text); fill: currentColor; letter-spacing: 1.2px; }
+.mark .day, symbol .day { font: 400 41px var(--display); letter-spacing: 0; }
+.mark .year, symbol .year { font-size: 22px; }
+.mark .ground { fill: none; }
+
+
+/* 1. First screen */
+.first { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: flex; flex-direction: column; padding: 0 var(--gut) 3.4svh; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 12px; }
+.name { font-family: var(--display); font-size: 24px; }
+.links { display: flex; gap: 28px; }
+.links a { padding: 6px 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color .15s; }
+.links a:hover { text-decoration-color: currentColor; }
+
+.wrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.wrap .sheet { width: 78%; }
+.wrap img { object-position: 50% 45%; }
+.wrap .mark { right: 0; top: 50%; translate: 0 -50%; width: 46%; transform-origin: 78% 50%; animation: strike .3s .15s var(--hit) backwards; }
+
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, min(6.15vw, 11svh), 124px); line-height: .98; letter-spacing: -.018em; margin-top: 2.6svh; animation: press .24s .12s var(--hit) backwards; }
+h1 span { display: block; text-wrap: balance; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 40px; margin-top: 2.2svh; }
+.foot p { max-width: 720px; font-size: var(--lead); line-height: 1.42; }
+
+
+/* 2. The set of four */
+.set { position: relative; overflow-x: clip; padding: var(--air) var(--gut) 0; }
+.open { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-bottom: clamp(34px, 3.6vw, 56px); }
+.open h2 { max-width: 12em; }
+.open .lead { flex: none; width: 29%; min-width: 290px; padding-bottom: .6em; font-size: var(--lead); }
+
+.row { display: grid; gap: 48px; margin-bottom: clamp(40px, 4vw, 64px); }
+.row.up { grid-template-columns: 770fr 528fr; }
+.row.down { grid-template-columns: 528fr 770fr; }
+.coffee { --words: clamp(196px, 16vw, 250px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--words); gap: 22px; min-width: 0; }
+
+/* The radio button is invisible and lies over its whole coffee. When it takes the focus the browser brings
+   the stamp and its button into view together, clear of the order line. */
+.coffee > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; clip-path: none; pointer-events: none; }
+.coffee .sheet { height: clamp(390px, 29vw, 500px); cursor: pointer; transition: translate .18s var(--hit); }
+.coffee .sheet:hover { translate: 0 -4px; }
+.coffee input:focus-visible ~ .sheet { outline: 3px solid var(--pad); outline-offset: 5px; }
+
+.about { display: flex; flex-direction: column; align-items: flex-start; }
+.about h3 { font-size: clamp(25px, 2.1vw, 33px); margin-bottom: 10px; }
+.about p { margin-bottom: 9px; }
+.about .taste { font-size: 20px; line-height: 1.3; font-weight: 600; margin-bottom: 10px; }
+.pick { margin-top: auto; padding: 11px 0; width: 100%; text-align: center; border: 2px solid var(--ink); font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
+.pick:hover { background: var(--ink); color: var(--cover); }
+.pick .yes, input:checked ~ .about .pick .no { display: none; }
+input:checked ~ .about .pick .yes { display: inline; }
+input:checked ~ .about .pick { background: var(--pad); border-color: var(--pad); color: #fff; }
+
+.coffee .mark { right: calc(var(--words) + 26px); top: 14px; width: 350px; opacity: 0; scale: 1.32; transform-origin: 78% 50%; transition: opacity .12s; }
+.coffee .ring { width: 208px; overflow: hidden; }
+.tall .mark { width: 212px; right: calc(var(--words) + 12px); top: -2px; overflow: hidden; transform-origin: 70% 50%; }
+input:checked ~ .mark { opacity: 1; scale: 1; animation: strike .3s var(--hit); }
+input:checked ~ .sheet { animation: give .26s .1s var(--hit); }
+
+/* The order line. Its second half keeps its room before a bag is chosen, so the line never grows over the
+   button that was just pressed. The grind and the demo line show once a bag is checked, scripts or not. */
+.slip { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 36px; margin: 0 calc(-1 * var(--gut)); padding: 6px var(--gut); background: var(--cover); border-top: 2px solid var(--ink); line-height: 1.35; }
+.slip b { display: block; font-family: var(--display); font-weight: 400; font-size: 23px; line-height: 1.15; }
+.slip #slip { min-height: 70px; align-content: center; }
+.slip .ask { display: flex; gap: 20px; }
+.slip .ask label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+.slip .ask input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--pad); }
+.slip .demo { justify-self: end; }
+.slip .demo span { display: block; }
+.set form:not(:has([name=bag]:checked)) :is(.ask, .demo) { visibility: hidden; }
+
+
+/* 3. The roast, on the white of the stamp. The bean is the one place where the ink changes colour. */
+.roast, .opinion {
+  --hole: radial-gradient(circle, var(--cover) 6px, #0000 6.6px);
+  background: var(--hole) 0 -10px / 20px 20px repeat-x, var(--hole) 0 calc(100% + 10px) / 20px 20px repeat-x, var(--ground);
+}
+.roast { position: relative; --ground: var(--paper); }
+.stage { position: relative; height: clamp(690px, 100svh, 960px); padding: clamp(48px, 6.4svh, 76px) var(--gut) 30px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+html:not(.lit) .stage { height: auto; min-height: clamp(690px, 100svh, 960px); gap: 40px; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.say { display: flex; justify-content: space-between; }
+.ask-it, .read { position: relative; width: 31%; }
+.say .lead { margin-top: 16px; font-size: var(--lead); max-width: 320px; }
+
+/* Two empty boxes tell the canvas where to draw the hills and the bean. */
+.hillbox { position: absolute; left: 0; right: 0; bottom: 246px; aspect-ratio: 1266 / 256; }
+.beanbox { position: absolute; left: 50%; bottom: 282px; height: min(46svh, 440px); min-height: 310px; aspect-ratio: 720 / 1024; translate: -50% 0; }
+.beanbox img { width: 100%; height: 100%; }
+.lit .beanbox img { visibility: hidden; }
+
+.heat { font-family: var(--display); font-size: clamp(54px, 5.6vw, 92px); line-height: 1; }
+.heat small { font: 600 .36em/1 var(--text); vertical-align: 1.15em; margin-left: .18em; }
+.stages { list-style: none; padding: 0; }
+.stages h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.15; margin: 10px 0 4px; }
+.lit .stages li:not(.now) { display: none; }
+.lit .stages { min-height: 112px; }
+html:not(.lit) :is(.live, .heat, .hear, .dial input) { display: none; }
+.hear { margin-top: 12px; padding: 9px 18px; min-height: 44px; border: 2px solid var(--ink); background: var(--paper); color: inherit; font: 600 17px var(--text); cursor: pointer; transition: background .15s, color .15s; }
+.hear:hover, .hear[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+
+.dial { position: relative; --half: 15px; }
+.scale { position: relative; margin: 0 var(--half); }
+.can { height: 62px; }
+.can svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.can span { position: absolute; bottom: 10px; line-height: 1.2; }
+.can .keep { right: 33%; }
+.can .lose { right: 0; bottom: 56px; text-align: right; }
+
+/* pan-y keeps the page scrolling under a thumb while a sideways drag moves the heat. */
+.dial input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 52px; margin: 0; touch-action: pan-y; background: linear-gradient(var(--ink) 0 0) center / calc(100% - 2 * var(--half)) 4px no-repeat; cursor: grab; }
+.dial input:active { cursor: grabbing; }
+.dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 50px; border: 5px solid var(--ink); border-radius: 0; background: var(--cover); }
+.dial input::-moz-range-thumb { box-sizing: border-box; width: 30px; height: 50px; border: 5px solid var(--ink); border-radius: 0; background: var(--cover); }
+.dial input:focus-visible { outline: none; }
+.dial input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--pad); outline-offset: 3px; }
+.dial input:focus-visible::-moz-range-thumb { outline: 3px solid var(--pad); outline-offset: 3px; }
+
+.marks { height: 54px; line-height: 1.25; }
+.marks span { position: absolute; top: 10px; }
+.marks i { position: absolute; top: 0; height: 6px; background: var(--ink); }
+.marks .dry { left: 0; }
+.marks .one { left: 68.6%; }
+.marks .two { right: 0; text-align: right; }
+.small { margin-top: 10px; max-width: 900px; }
+
+
+/* 4. The post */
+.post { padding-top: var(--air); overflow-x: clip; }
+.post h2 { padding: 0 var(--gut); font-size: 5.6vw; letter-spacing: -.003em; white-space: nowrap; margin-bottom: 1.6vw; }
+
+/* The table keeps the full shape of the picture and the frame cuts its foot off just under the bag, so the
+   top stays in. The postmark is placed in percent of the full picture and can never slide off the bag. */
+.frame { position: relative; overflow: hidden; aspect-ratio: 1536 / 990; }
+.table { position: relative; aspect-ratio: 1536 / 1024; }
+.table img { display: block; width: 100%; height: 100%; }
+.table .mark { left: 45%; top: 68%; width: 14.5%; translate: -50% -50%; rotate: 0deg; transform: matrix(.97, -.23, .56, .62, 0, 0); overflow: hidden; }
+
+.tell { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 8vw; padding: clamp(30px, 3.4vw, 56px) var(--gut) 0; }
+.tell p:first-child { font-size: clamp(20px, 1.7vw, 27px); line-height: 1.42; }
+.tell p:last-child { font-size: var(--lead); padding-top: .25em; }
+
+
+/* 5. The brew card */
+.brew { padding: var(--air) var(--gut); }
+.brew h2 { max-width: 13em; }
+.brewers { display: flex; flex-wrap: wrap; gap: 4px 34px; margin: clamp(22px, 2.4vw, 38px) 0 clamp(16px, 1.6vw, 26px); }
+.brewers label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 20px; font-weight: 600; cursor: pointer; }
+.brewers input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+
+/* The same perforated cut as a stamp, on a sheet that grows with its words. All four recipes lie in one
+   cell, so the card keeps its size when the brewer changes. */
+.card { position: relative; max-width: 1100px; overflow: hidden; }
+.face { display: grid; margin: -10px; padding: 58px 62px; background: var(--paper); }
+.recipe { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; visibility: hidden; }
+.brew:has([value=bababudangiri]:checked) [data-coffee=bababudangiri],
+.brew:has([value=coorg]:checked) [data-coffee=coorg],
+.brew:has([value=pulneys]:checked) [data-coffee=pulneys],
+.brew:has([value=sheveroys]:checked) [data-coffee=sheveroys] { visibility: visible; --redraw: draw; }
+
+.curve { order: -1; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+.plot { position: relative; flex: 1; min-height: 300px; }
+.line { position: absolute; inset: 0; clip-path: inset(-20px); animation: var(--redraw, none) .6s linear; }
+.line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.line path { vector-effect: non-scaling-stroke; }
+.line .crack { stroke-width: 11; stroke-linecap: butt; }
+.line i { position: absolute; left: var(--x); top: var(--y); width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: var(--pad); }
+.plot span { position: absolute; white-space: nowrap; line-height: 1.2; }
+.plot .from { left: 30px; bottom: -2px; }
+.plot .first-crack { left: var(--cx); top: calc(var(--cy) + 16px); }
+.plot .stop { right: calc(100% - var(--x) - 10px); bottom: calc(100% - var(--y) + 18px); font-weight: 600; }
+
+.small-stamp { position: relative; float: right; width: 168px; margin: 0 0 18px 26px; }
+.small-stamp .sheet { height: 208px; }
+.small-stamp .stamp { padding-bottom: 28px; }
+.small-stamp .mark { width: 118px; right: -30px; top: -24px; opacity: 0; overflow: hidden; }
+[data-bag=bababudangiri] [data-coffee=bababudangiri] .mark,
+[data-bag=coorg] [data-coffee=coorg] .mark,
+[data-bag=pulneys] [data-coffee=pulneys] .mark,
+[data-bag=sheveroys] [data-coffee=sheveroys] .mark { opacity: 1; }
+
+.how { min-width: 0; }
+.how h3 { font-size: clamp(27px, 2.35vw, 34px); margin-bottom: 18px; text-wrap: balance; }
+.how h3 span { display: inline-block; }
+.how dt { font-weight: 600; }
+.how dd { margin-bottom: 10px; font-size: 20px; line-height: 1.35; }
+.how dl { margin-bottom: 8px; }
+.how .start { margin-top: 14px; font-weight: 600; }
+
+
+/* 6. The opinion */
+.opinion { --ground: var(--ink); --ghost: rgb(244 194 27 / .34); padding: clamp(90px, 11vw, 180px) var(--gut); color: var(--cover); }
+.opinion h2 { font-size: 12.6vw; line-height: .96; letter-spacing: -.02em; }
+.opinion h2 span { display: block; white-space: nowrap; }
+.opinion p { max-width: 620px; margin-top: clamp(30px, 3.6vw, 60px); font-size: 20px; }
+
+
+/* 7. The close and the foot */
+.close { position: relative; overflow: hidden; padding: var(--air) var(--gut) clamp(60px, 7vw, 110px); }
+.again { position: relative; width: 41%; }
+.again p { max-width: 21em; margin: 22px 0 26px; font-size: var(--lead); }
+.close .mark { left: 41.5%; top: 50%; width: 62%; translate: 0 -50%; transform-origin: 78% 50%; }
+
+.end { padding: 0 var(--gut) 44px; }
+.end p { max-width: 900px; }
+.end ul { display: flex; flex-wrap: wrap; gap: 0 28px; list-style: none; padding: 0; margin-top: 12px; }
+.end a { display: block; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.end a:hover { text-decoration-thickness: 2px; }
+
+
+/* Desktop and tablet, where the order line stays at the foot of the window.
+   The browser keeps this much free when it brings a coffee into view. */
+@media (min-width: 761px) {
+  html { scroll-padding-bottom: 104px; }
+}
+/* The heading and the stamps follow the height of the window, so a visitor who lands on the set sees the whole
+   first row, buttons included, above the order line. */
+@media (min-width: 1101px) {
+  .set { padding-top: clamp(40px, 19svh - 84px, var(--air)); }
+  .open { margin-bottom: clamp(26px, 4.4svh, 56px); }
+  .open h2 { font-size: min(5.2vw, 8.2svh, 92px); }
+  .coffee .sheet { height: clamp(390px, min(29vw, 47svh), 500px); }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .stage h2 { font-size: min(4.8vw, 8.4svh); }
+  .ask-it { width: 37%; }
+  .hillbox { bottom: 204px; }
+}
+@media (max-width: 1400px) {
+  .slip { column-gap: 28px; font-size: 16px; }
+  .pick { font-size: 16px; }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .row { gap: 32px; }
+  .coffee { grid-template: auto 1fr / minmax(0, 1fr); }
+  .coffee .sheet { height: 40vw; }
+  .coffee .mark { right: -8px; }
+  .slip { grid-template-columns: minmax(0, 1fr) auto; }
+  .slip #slip { grid-row: 1 / 3; }
+  .slip .ask, .slip .demo { grid-column: 2; justify-self: start; }
+  .marks .one { left: auto; right: 25%; text-align: right; }
+  .face { padding: 48px 44px; }
+  .recipe { gap: 36px; }
+  .small-stamp { width: 132px; margin-left: 16px; }
+  .small-stamp .sheet { height: 168px; }
+  .small-stamp .mark { width: 98px; right: -26px; }
+  .how dd { font-size: 18px; }
+}
+/* A window too short to show the heading and a whole row above the line gets it in its place under the last stamp. */
+@media (min-width: 761px) and (max-height: 655px), (min-width: 761px) and (max-width: 900px) and (max-height: 930px),
+(min-width: 901px) and (max-width: 1100px) and (max-height: 1055px) {
+  .slip { position: static; }
+  /* There the line comes right under the row of the chosen coffee, so it is seen without scrolling past the rest. */
+  .set form { display: flex; flex-direction: column; }
+  .set fieldset { display: contents; }
+  .row.up { order: 1; }
+  .row.down { order: 3; }
+  .slip { order: 4; }
+  .set form:has(.up :checked) .row.up { margin-bottom: 20px; }
+  .set form:has(.up :checked) .slip { order: 2; margin-bottom: clamp(40px, 4vw, 64px); border-bottom: 2px solid var(--ink); }
+}
+
+@media (max-width: 760px) {
+  :root { --gut: 16px; --air: 64px; }
+  body { font-size: 16px; }
+
+  .first { padding-bottom: 18px; min-height: 640px; }
+  /* The menu takes its own line under the name. */
+  nav { flex-wrap: wrap; padding-bottom: 6px; }
+  .links { flex: 1 0 100%; gap: 22px; }
+  .links a { padding: 8px 0; }
+  .issue { font-size: 17px; }
+  .wrap .sheet { width: 100%; }
+  .wrap img { object-position: 50% 50%; }
+  /* The postmark lies wholly on the stamp, on its own paper, so the ring and its words stay clear of the engraving. */
+  .wrap .mark { width: 310px; right: 8px; top: 8px; translate: none; }
+  .wrap .mark .ground { fill: var(--paper); }
+  .wrap .mark textPath { font-size: 21px; }
+  h1 { font-size: min(10.8vw, 6.6svh); line-height: 1.02; margin-top: 20px; position: relative; }
+  .foot { display: block; margin-top: 12px; }
+  .foot p { font-size: 16px; line-height: 1.4; }
+  .go { display: block; text-align: center; }
+  .foot .go { margin-top: 14px; }
+
+  .open { display: block; }
+  .open .lead { width: auto; margin-top: 14px; padding: 0; }
+  /* One column of coffees, and the order line comes right under the one that is chosen. */
+  .set form { display: flex; flex-direction: column; gap: 44px; padding-bottom: 44px; }
+  .set fieldset, .row { display: contents; }
+  .up .wide { order: 1; }
+  .up .tall { order: 3; }
+  .down .tall { order: 5; }
+  .down .wide { order: 7; }
+  .slip { order: 8; }
+  .set form:has(#bababudangiri:checked) .slip { order: 2; }
+  .set form:has(#coorg:checked) .slip { order: 4; }
+  .set form:has(#pulneys:checked) .slip { order: 6; }
+  .set form:has([name=bag]:checked) .slip { margin-top: -24px; border-bottom: 2px solid var(--ink); }
+  .wide { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wide .sheet { height: 66vw; }
+  .wide .mark { right: -8px; width: 290px; }
+  .wide .ring { width: 176px; }
+  .wide .pick { margin-top: 6px; }
+  .tall { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 16px; }
+  .tall .sheet { height: auto; min-height: 340px; }
+  .tall .mark { width: 168px; right: calc(54% - 6px); top: -2px; }
+  .about h3 { font-size: 26px; margin-bottom: 6px; }
+  .about .taste { font-size: 18px; }
+  .slip { position: static; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 16px 16px 20px; }
+  .slip #slip { flex: 1 0 100%; min-height: 0; }
+  .slip .ask { flex-wrap: wrap; column-gap: 20px; row-gap: 0; }
+  .slip .demo span { display: inline; }
+  .set form:not(:has([name=bag]:checked)) :is(.ask, .demo) { display: none; }
+
+  .stage, html:not(.lit) .stage { height: auto; min-height: 0; padding: 48px 16px 34px; display: block; }
+  .say { display: contents; }
+  .ask-it, .read { width: auto; }
+  .beanbox { position: relative; left: auto; bottom: auto; translate: none; height: 300px; min-height: 0; margin: 44px auto 40px; }
+  .hillbox { top: 330px; bottom: auto; left: -60%; right: -60%; }
+  .read { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .stages { grid-column: 1 / -1; }
+  .lit .stages { min-height: 96px; }
+  .hear { margin: 0; grid-column: 2; grid-row: 1; }
+  .heat { font-size: 56px; }
+  .can { height: 56px; margin-top: 34px; }
+  .can .keep { right: 12%; bottom: 60px; }
+  .can .lose { display: none; }
+  .marks { height: 76px; }
+  .marks br, .marks .dry { display: none; }
+  .marks span { white-space: nowrap; }
+  .marks .one { left: auto; right: 25%; }
+  .marks .two { top: 36px; }
+
+  .post h2 { font-size: 13vw; margin-bottom: 20px; }
+  .post h2 span { display: block; }
+  /* The same table, larger than the window and shifted, so the bag and both hands fill the frame. */
+  .frame { aspect-ratio: auto; height: 84vw; }
+  .table { position: absolute; width: 190vw; left: -46vw; top: -42vw; }
+  .tell { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 28px; }
+  .tell p:first-child { font-size: 19px; }
+  .tell p:last-child { font-size: 16px; padding-top: 0; }
+
+  .brewers { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 34px; }
+  .brewers label { font-size: 18px; }
+  .face { padding: 40px 32px 36px; }
+  .recipe { display: none; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .brew:has([value=bababudangiri]:checked) [data-coffee=bababudangiri],
+  .brew:has([value=coorg]:checked) [data-coffee=coorg],
+  .brew:has([value=pulneys]:checked) [data-coffee=pulneys],
+  .brew:has([value=sheveroys]:checked) [data-coffee=sheveroys] { display: grid; }
+  .curve { order: 0; }
+  .plot { flex: none; height: 230px; min-height: 0; }
+  .small-stamp { width: 128px; margin: 0 0 18px 14px; }
+  .small-stamp .sheet { height: 160px; }
+  .small-stamp .mark { width: 92px; right: -16px; top: -16px; }
+  .how h3 { font-size: 23px; }
+  .how dl { clear: both; }
+  .how dd { font-size: 18px; }
+
+  .opinion { padding: 110px 16px; }
+  .opinion p { font-size: 18px; }
+
+  .close { padding-bottom: 0; }
+  .again { width: auto; }
+  .again h2 { font-size: 11vw; }
+  .close .mark { position: relative; display: block; left: -22vw; top: 0; width: 124vw; margin: 34px 0 30px; translate: none; }
+  .end { padding-bottom: 34px; }
+  .end ul { display: block; }
+  .end a { padding: 10px 0; }
+}
+@media (max-width: 359px) {
+  nav { white-space: nowrap; padding: 6px 0; }
+  .name { font-size: 21px; }
+  .links { gap: 14px; }
+  .wrap .mark { width: 226px; right: 11px; top: 11px; }
+  /* A narrow stamp gives its price a line of its own. */
+  .tall .issue { flex-wrap: wrap; row-gap: 0; }
+  .marks .one { right: 12%; }
+  .small-stamp { width: 108px; margin-left: 10px; }
+  .small-stamp .sheet { height: 140px; }
+  .small-stamp .mark { width: 78px; }
+  .how h3 { font-size: 19px; }
+}
+
+/* Reduced motion shows every part in its finished place. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .press:not(.in) { text-shadow: none; translate: none; }
+  .js .strike:not(.in) { opacity: 1; }
+}

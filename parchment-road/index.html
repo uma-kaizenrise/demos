@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parchment Road. Coffee from South India’s hills, posted the day it’s roasted</title>
+<meta name="description" content="A small Mysuru roaster. Four single estate coffees from the hills of South India, roasted on Tuesdays and Fridays and posted the same evening. A demo site.">
+<!-- Keep this line until launch. It asks search engines to leave the preview out. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4c21b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The js class lets the styles hold back only what a script will later bring in. ?cover hides the company name for a blind test. -->
+<script>
+  document.documentElement.classList.add('js');
+  if (new URLSearchParams(location.search).has('cover')) document.documentElement.classList.add('cover');
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<!-- With no scripts the postmark says Tue, Fri, which is longer than a date and has to fit the same ring. -->
+<noscript><style>symbol .day { font-size: 31px; }</style></noscript>
+<script type="module" src="assets/site.js"></script>
+</head>
+<body>
+
+<!-- The postmark is drawn once here and reused by every stamp, the bag, the card and the close. -->
+<svg class="away" aria-hidden="true" width="0" height="0">
+  <defs>
+    <path id="top" d="M293 100 a77 77 0 0 1 154 0"/>
+    <path id="low" d="M280 100 a90 90 0 0 0 180 0"/>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.9"/>
+      <feComposite in="SourceGraphic" operator="in"/>
+    </filter>
+    <g id="rings" fill="none" stroke="currentColor" stroke-width="4">
+      <circle cx="370" cy="100" r="97"/>
+      <circle cx="370" cy="100" r="66" stroke-width="2.5"/>
+      <path d="M0 52 q22 -14 44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
+      <path d="M0 76 q22 -14 44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
+      <path d="M0 100 q22 -14 44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
+      <path d="M0 124 q22 -14 44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
+      <path d="M0 148 q22 -14 44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
+    </g>
+    <symbol id="frank" viewBox="0 0 470 200" overflow="visible">
+      <g filter="url(#rough)">
+        <use href="#rings"/>
+        <text text-anchor="middle"><textPath href="#top" startOffset="50%">ROASTED IN</textPath></text>
+        <text text-anchor="middle"><textPath href="#low" startOffset="50%">MYSURU</textPath></text>
+        <text class="day" x="370" y="100" text-anchor="middle" data-next="short">Tue, Fri</text>
+        <text class="year" x="370" y="126" text-anchor="middle" data-next="year"></text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1. First screen -->
+<header class="first">
+  <nav aria-label="Main">
+    <a class="name" data-name href="#">Parchment Road</a>
+    <div class="links">
+      <a href="#coffees">The four coffees</a>
+      <a href="#roast">How we roast</a>
+      <a href="#brew">Brewing</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <div class="sheet"><div class="stamp">
+      <img src="assets/hero.jpg" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Engraving of a woman picking coffee on a hillside, with a road winding down to the plain">
+      <div class="issue"><span data-name>Parchment Road</span><span>250 g</span></div>
+    </div></div>
+    <!-- The only postmark that carries the last roast day. All the others carry the next one. -->
+    <svg class="mark" id="last" viewBox="0 0 470 200" role="img" aria-label="Postmark, roasted in Mysuru on 18 December 2026">
+      <!-- On a phone the rings lie over the engraving, so they get the paper of the stamp under them. -->
+      <circle class="ground" cx="370" cy="100" r="97"/>
+      <g filter="url(#rough)">
+        <use href="#rings"/>
+        <text text-anchor="middle"><textPath href="#top" startOffset="50%">ROASTED IN</textPath></text>
+        <text text-anchor="middle"><textPath href="#low" startOffset="50%">MYSURU</textPath></text>
+        <text class="day" x="370" y="100" text-anchor="middle" data-last="short">18 Dec</text>
+        <text class="year" x="370" y="126" text-anchor="middle" data-last="year">2026</text>
+      </g>
+    </svg>
+  </div>
+  <h1><span>Coffee from South India’s hills,</span> <span>posted the day it’s roasted.</span></h1>
+  <div class="foot">
+    <p>A small Mysuru roaster. We buy from single estates, roast in small batches on Tuesdays and Fridays, and post to people who brew at home across India.</p>
+    <a class="go" href="#coffees">Choose your first bag</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. The set of four. The choice is a plain radio button, so it works with no scripts and with the arrow keys. -->
+<section class="set" id="coffees">
+  <div class="open">
+    <h2 class="press">Four hills. Pick the one that suits your brewer.</h2>
+    <p class="lead">Each coffee is from one estate and one picking. We leave the estates unnamed and tell you the hills.</p>
+  </div>
+  <form>
+    <fieldset>
+      <legend class="away">Choose a coffee</legend>
+      <div class="row up">
+        <div class="coffee wide" style="--sheet:var(--rose)">
+          <input class="away" type="radio" name="bag" id="bababudangiri" value="Bababudangiri" data-price="₹880" data-brewer="a pour over" data-roast="light">
+          <label class="sheet" for="bababudangiri"><span class="stamp">
+            <img src="assets/bababudangiri.jpg" width="1200" height="800" loading="lazy" alt="Engraving of an open hand holding seven coffee beans above a long ridge" style="object-position:30% 30%">
+            <span class="issue"><span>Bababudangiri</span><span>₹880</span></span>
+          </span></label>
+          <div class="about">
+            <h3>For a pour over</h3>
+            <p class="taste">Lime, honey, black tea</p>
+            <p>Light roast. Washed. Sln.9.</p>
+            <p>Arabica grows in these Karnataka hills at about 1,000 to 1,500&nbsp;m. Baba Budan is said to have brought seven beans here from Yemen.</p>
+            <p>₹880 for 250 g</p>
+            <label class="pick" for="bababudangiri"><span class="no">Choose this bag</span><span class="yes">Yours<span data-next="yours"></span></span></label>
+          </div>
+          <svg class="mark ring" viewBox="196 -3 278 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+        </div>
+        <div class="coffee tall" style="--sheet:var(--honey)">
+          <input class="away" type="radio" name="bag" id="coorg" value="Coorg" data-price="₹720" data-brewer="a steel filter" data-roast="medium">
+          <label class="sheet" for="coorg"><span class="stamp">
+            <img src="assets/coorg.jpg" width="800" height="1200" loading="lazy" alt="Engraving of a wild honeycomb under a bough, above coffee bushes" style="object-position:30% 50%">
+            <span class="issue"><span>Coorg</span><span>₹720</span></span>
+          </span></label>
+          <div class="about">
+            <h3>For a steel filter</h3>
+            <p class="taste">Jaggery, malt, roasted peanut</p>
+            <p>Medium roast. Natural. Robusta.</p>
+            <p>Coffee grows in Coorg at about 750 to 1,100 m, and honeybees work the plantations.</p>
+            <p>₹720 for 250 g</p>
+            <label class="pick" for="coorg"><span class="no">Choose this bag</span><span class="yes">Yours<span data-next="yours"></span></span></label>
+          </div>
+          <svg class="mark" viewBox="146 -3 328 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+        </div>
+      </div>
+      <div class="row down">
+        <div class="coffee tall" style="--sheet:var(--kurinji)">
+          <input class="away" type="radio" name="bag" id="pulneys" value="Pulneys" data-price="₹940" data-brewer="an AeroPress" data-roast="light">
+          <label class="sheet" for="pulneys"><span class="stamp">
+            <img src="assets/pulneys.jpg" width="800" height="1200" loading="lazy" alt="Engraving of kurinji in flower on a steep hillside" style="object-position:30% 50%">
+            <span class="issue"><span>Pulneys</span><span>₹940</span></span>
+          </span></label>
+          <div class="about">
+            <h3>For an AeroPress</h3>
+            <p class="taste">Ripe plum, cinnamon, orange</p>
+            <p>Light roast. Natural. S.795.</p>
+            <p>Arabica grows in these Tamil Nadu hills at about 600 to 2,000&nbsp;m. The blue kurinji flowers here once in 12 years.</p>
+            <p>₹940 for 250 g</p>
+            <label class="pick" for="pulneys"><span class="no">Choose this bag</span><span class="yes">Yours<span data-next="yours"></span></span></label>
+          </div>
+          <svg class="mark" viewBox="146 -3 328 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+        </div>
+        <div class="coffee wide" style="--sheet:var(--slope)">
+          <input class="away" type="radio" name="bag" id="sheveroys" value="Sheveroys" data-price="₹780" data-brewer="a moka pot" data-roast="medium">
+          <label class="sheet" for="sheveroys"><span class="stamp">
+            <img src="assets/sheveroys.jpg" width="1200" height="800" loading="lazy" alt="Engraving of a gaur grazing beside coffee bushes" style="object-position:30% 60%">
+            <span class="issue"><span>Sheveroys</span><span>₹780</span></span>
+          </span></label>
+          <div class="about">
+            <h3>For a moka pot</h3>
+            <p class="taste">Cocoa, raisin, toasted almond</p>
+            <p>Medium roast. Washed. S.795.</p>
+            <p>Arabica grows in these Tamil Nadu hills at about 900 to 1,500&nbsp;m. Gaur, the Indian bison, graze the lower slopes.</p>
+            <p>₹780 for 250 g</p>
+            <label class="pick" for="sheveroys"><span class="no">Choose this bag</span><span class="yes">Yours<span data-next="yours"></span></span></label>
+          </div>
+          <svg class="mark" viewBox="0 0 470 200" aria-hidden="true"><use href="#frank"/></svg>
+        </div>
+      </div>
+    </fieldset>
+    <div class="slip">
+      <p id="slip" role="status">Each bag is roasted on the next Tuesday or Friday, and posted that evening. Orders close at midnight before each roast day.</p>
+      <div class="ask" role="group" aria-label="Whole beans or ground">
+        <label><input type="radio" name="grind" value="whole" checked>Whole beans</label>
+        <label><input type="radio" name="grind" value="ground"><span id="grind">Ground</span></label>
+      </div>
+      <p class="demo">That is the whole order. <span>This is a demo, so nothing is charged or posted.</span></p>
+    </div>
+  </form>
+</section>
+
+<!-- 3. The roast. With no scripts the bean is a still and all six stages are listed. -->
+<section class="roast" id="roast">
+  <div class="stage">
+    <div class="hillbox"></div>
+    <div class="say">
+      <div class="ask-it">
+        <h2 class="press">How far would you roast it?</h2>
+        <p class="lead">One bean. <span class="live">Drag the heat and watch what it does.</span></p>
+      </div>
+      <!-- The two heaviest pictures sit in noscript. With no scripts they show at once. With scripts, site.js brings them in when they are needed. -->
+      <div class="beanbox"><noscript><img src="assets/bean-still.png" width="720" height="1024" alt="Engraving of a roasted coffee bean, its crease open and its skin wrinkled"></noscript></div>
+      <div class="read">
+        <p class="heat" aria-hidden="true"><span>100</span><small>°C</small></p>
+        <ol class="stages">
+          <li><h3>Still raw</h3><p>Green, dense and tight. There is nothing to taste yet.</p></li>
+          <li><h3>Drying</h3><p>It turns yellow and starts to smell like toast.</p></li>
+          <li><h3>First crack</h3><p>You can hear it, loud as popcorn. The bean opens and starts to swell.</p></li>
+          <li><h3>Where we stop</h3><p>Light to medium brown, with the hill still in the cup.</p></li>
+          <li><h3>Second crack</h3><p>Quieter and quicker than the first. Oil starts to show and the hill begins to go.</p></li>
+          <li><h3>Past the hill</h3><p>Now it tastes more of the roasting than of where it grew.</p></li>
+        </ol>
+        <button class="hear" type="button" aria-pressed="false">Hear the cracks</button>
+      </div>
+    </div>
+    <div class="dial">
+      <!-- The x axis of this drawing is degrees, from 100 to 240, so it lines up with the control under it. -->
+      <div class="scale can">
+        <svg viewBox="100 0 140 45" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+          <path vector-effect="non-scaling-stroke" stroke-width="4" d="M196 43 C203 43 204 7 212 7 C215.6 7 218.24 11.96 220.88 18"/>
+          <path vector-effect="non-scaling-stroke" stroke-width="3" stroke-dasharray="7 8" d="M221.6 20 C222.86 22.6 224.84 28.4 227.23 33"/>
+          <path vector-effect="non-scaling-stroke" stroke-width="2.4" stroke-dasharray="0 10" d="M228 34.6 C229.61 38 232.4 43 236 43"/>
+        </svg>
+        <span class="keep">Here you can taste the hill</span>
+        <span class="lose">Here you taste the roast</span>
+      </div>
+      <input type="range" min="100" max="240" step="1" value="100" aria-label="Heat of the bean in degrees Celsius">
+      <div class="scale marks">
+        <i style="left:68.6%;width:6.4%"></i><i style="left:88.6%;width:4.3%"></i>
+        <span class="dry">The long quiet stretch, while the bean dries</span>
+        <span class="one">First crack, <br>about 196 to 205&nbsp;°C</span>
+        <span class="two">Second crack, <br>about 224 to 230&nbsp;°C</span>
+      </div>
+      <p class="small">By the end a bean can be up to 1.8 times its first volume and up to 18% lighter. <span class="live">The dotted line is its first size. </span>Temperatures shift from one roaster to the next, so read them as a range.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The post. The picture keeps its full shape inside a frame that crops it, so the date stays on the bag at every width. -->
+<section class="post" id="post">
+  <h2 class="press"><span>Dated by hand,</span> <span>posted that</span> <span>evening.</span></h2>
+  <div class="frame"><div class="table">
+    <noscript><img src="assets/post.png" width="1536" height="1024" alt="Engraving of two hands about to stamp a blank paper coffee bag on a packing table, with more bags, an old printing press and a delivery van waiting under a half raised shutter"></noscript>
+    <svg class="mark strike" viewBox="268 -3 204 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+  </div></div>
+  <div class="tell">
+    <p>The roastery is an old printing shop in Mysuru, and its shutter still carries the press’s hours. Inside there is one drum. It holds 5 kg, so a full roast fills about 16 bags, and each one is dated by hand before it goes to the evening post. We can promise the day it leaves. The post decides the day it arrives.</p>
+    <p>Let it rest before you open it. As a place to start for filter brewing, give a light roast about 5 to 12 days and a medium one about 3 to 10.<span id="rest"></span></p>
+  </div>
+</section>
+
+<!-- 5. The brew card. The four radio buttons turn the card in CSS alone. -->
+<section class="brew" id="brew">
+  <h2 class="press">A card in every bag, for the way you brew.</h2>
+  <fieldset class="brewers">
+    <legend class="away">Choose a brewer</legend>
+    <label><input type="radio" name="brewer" value="bababudangiri" checked>Pour over</label>
+    <label><input type="radio" name="brewer" value="coorg">Steel filter</label>
+    <label><input type="radio" name="brewer" value="pulneys">AeroPress</label>
+    <label><input type="radio" name="brewer" value="sheveroys">Moka pot</label>
+  </fieldset>
+  <div class="card"><div class="face">
+
+    <!-- In each curve the line runs from 100 °C at the foot towards 240 at the top, the same scale as the roast. The thick part is first crack. -->
+    <article class="recipe" data-coffee="bababudangiri">
+      <div class="how">
+        <div class="small-stamp" style="--sheet:var(--rose)">
+          <div class="sheet"><div class="stamp"><img src="assets/bababudangiri.jpg" width="1200" height="800" loading="lazy" alt="The Bababudangiri stamp" style="object-position:18% 20%"></div></div>
+          <svg class="mark" viewBox="268 -3 204 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+        </div>
+        <h3>Bababudangiri, <span>for a pour over</span></h3>
+        <dl><dt>Coffee</dt><dd>15 g, ground like coarse sand</dd><dt>Water</dt><dd>250 g, just off the boil</dd></dl>
+        <p>Wet the grounds and wait 30 seconds. Pour the rest in slow circles. It should take about 3 minutes.</p>
+        <p class="start">Start here, then change one thing at a time.</p>
+      </div>
+      <div class="curve">
+        <div class="plot" style="--x:82%;--y:22.1%;--cx:64%;--cy:27.9%">
+          <div class="line">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 100 C9.3 77.3 18.7 63.2 28 52.9 C37.4 42.6 46.7 36.1 56.1 31.4 C61.3 28.8 66.6 26.7 71.9 25 C75.2 23.9 78.6 23 82 22.1"/>
+              <path class="crack" d="M56.1 31.4 C61.3 28.8 66.6 26.7 71.9 25"/>
+            </svg>
+            <i></i>
+          </div>
+          <span class="from">100 °C</span><span class="first-crack">First crack</span><span class="stop">We stopped here</span>
+        </div>
+        <p>This curve is a drawing. The card in your bag carries the curve of its own batch.</p>
+      </div>
+    </article>
+
+    <article class="recipe" data-coffee="coorg">
+      <div class="how">
+        <div class="small-stamp" style="--sheet:var(--honey)">
+          <div class="sheet"><div class="stamp"><img src="assets/coorg.jpg" width="800" height="1200" loading="lazy" alt="The Coorg stamp" style="object-position:20% 45%"></div></div>
+          <svg class="mark" viewBox="268 -3 204 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+        </div>
+        <h3>Coorg, <span>for a steel filter</span></h3>
+        <dl><dt>Coffee</dt><dd>20 g, ground a little finer than sand</dd><dt>Water</dt><dd>120 g, just off the boil</dd></dl>
+        <p>Rest the disc on the coffee, pour, and put the lid on. Give it 10 minutes to drip. This is not the filter coffee with dark roast and chicory, so expect a lighter cup. Add hot milk if you like.</p>
+        <p class="start">Start here, then change one thing at a time.</p>
+      </div>
+      <div class="curve">
+        <div class="plot" style="--x:95%;--y:15%;--cx:61.5%;--cy:28%">
+          <div class="line">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 100 C9.3 80.1 18.6 66.2 27.8 55.5 C37.1 44.7 46.4 37.2 55.7 31.4 C59.6 29 63.5 26.9 67.3 25 C76.6 20.5 85.8 17.4 95 15"/>
+              <path class="crack" d="M55.7 31.4 C59.6 29 63.5 26.9 67.3 25"/>
+            </svg>
+            <i></i>
+          </div>
+          <span class="from">100 °C</span><span class="first-crack">First crack</span><span class="stop">We stopped here</span>
+        </div>
+        <p>This curve is a drawing. The card in your bag carries the curve of its own batch.</p>
+      </div>
+    </article>
+
+    <article class="recipe" data-coffee="pulneys">
+      <div class="how">
+        <div class="small-stamp" style="--sheet:var(--kurinji)">
+          <div class="sheet"><div class="stamp"><img src="assets/pulneys.jpg" width="800" height="1200" loading="lazy" alt="The Pulneys stamp" style="object-position:20% 30%"></div></div>
+          <svg class="mark" viewBox="268 -3 204 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+        </div>
+        <h3>Pulneys, <span>for an AeroPress</span></h3>
+        <dl><dt>Coffee</dt><dd>15 g, ground like fine sand</dd><dt>Water</dt><dd>200 g, at 85 °C</dd></dl>
+        <p>Pour it all in, stir once, wait 90 seconds and press slowly.</p>
+        <p class="start">Start here, then change one thing at a time.</p>
+      </div>
+      <div class="curve">
+        <div class="plot" style="--x:80%;--y:21.4%;--cx:59.3%;--cy:27.8%">
+          <div class="line">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 100 C8.6 77 17.2 62.9 25.8 52.6 C34.5 42.3 43.1 36 51.7 31.4 C56.7 28.7 61.8 26.7 66.8 25 C71.2 23.5 75.6 22.4 80 21.4"/>
+              <path class="crack" d="M51.7 31.4 C56.7 28.7 61.8 26.7 66.8 25"/>
+            </svg>
+            <i></i>
+          </div>
+          <span class="from">100 °C</span><span class="first-crack">First crack</span><span class="stop">We stopped here</span>
+        </div>
+        <p>This curve is a drawing. The card in your bag carries the curve of its own batch.</p>
+      </div>
+    </article>
+
+    <article class="recipe" data-coffee="sheveroys">
+      <div class="how">
+        <div class="small-stamp" style="--sheet:var(--slope)">
+          <div class="sheet"><div class="stamp"><img src="assets/sheveroys.jpg" width="1200" height="800" loading="lazy" alt="The Sheveroys stamp" style="object-position:26% 60%"></div></div>
+          <svg class="mark" viewBox="268 -3 204 206" aria-hidden="true"><use href="#frank" width="470" height="200"/></svg>
+        </div>
+        <h3>Sheveroys, <span>for a moka pot</span></h3>
+        <dl><dt>Coffee</dt><dd>Fill the basket level, and do not press it down</dd><dt>Water</dt><dd>Fill to just under the valve</dd></dl>
+        <p>Keep the flame low. Take it off as soon as it starts to gurgle.</p>
+        <p class="start">Start here, then change one thing at a time.</p>
+      </div>
+      <div class="curve">
+        <div class="plot" style="--x:97%;--y:16.4%;--cx:67.3%;--cy:28%">
+          <div class="line">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 100 C10.2 80.4 20.4 66.5 30.5 55.8 C40.7 45 50.9 37.4 61.1 31.4 C65.2 29 69.4 26.9 73.5 25 C81.4 21.4 89.2 18.7 97 16.4"/>
+              <path class="crack" d="M61.1 31.4 C65.2 29 69.4 26.9 73.5 25"/>
+            </svg>
+            <i></i>
+          </div>
+          <span class="from">100 °C</span><span class="first-crack">First crack</span><span class="stop">We stopped here</span>
+        </div>
+        <p>This curve is a drawing. The card in your bag carries the curve of its own batch.</p>
+      </div>
+    </article>
+
+  </div></div>
+</section>
+
+<!-- 6. The opinion. The only dark ground on the page. -->
+<section class="opinion">
+  <h2 class="press"><span>Dark roast</span> <span>hides the estate.</span></h2>
+  <p>Take any bean far enough and it tastes of the roasting. So nothing here goes past the point where you can still taste the hill. If you like it dark, thick and smoky, we are the wrong roaster.</p>
+</section>
+
+<!-- 7. The close -->
+<section class="close">
+  <div class="again">
+    <h2 class="press" id="again">We roast again on Tuesday or Friday.</h2>
+    <p>One bag is enough to find out. At 15&nbsp;g a&nbsp;cup, 250&nbsp;g makes about&nbsp;16.</p>
+    <a class="go" id="back" href="#coffees">Choose your first bag</a>
+  </div>
+  <svg class="mark strike" viewBox="0 0 470 200" aria-hidden="true"><use href="#frank"/></svg>
+</section>
+</main>
+
+<footer class="end">
+  <p><b><span data-name>Parchment Road</span> is an imaginary roaster, and this is a demo site.</b> The company, its coffees, prices and recipes are made up. Nothing is sold, charged or posted. The facts about hills and roasting are real, and these are the pages they came from.</p>
+  <ul>
+    <li><a href="https://coffeeboard.gov.in/coffee-regions-india.html">Coffee Board of India</a></li>
+    <li><a href="https://coffeeresearch.org/coffee/roasting.htm">Coffee Research Institute</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Coffee_roasting">Wikipedia on coffee roasting</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Indian_filter_coffee">Wikipedia on Indian filter coffee</a></li>
+    <li><a href="https://www.sciencedaily.com/releases/2014/05/140521162931.htm">ScienceDaily on the sound of the roast</a></li>
+    <li><a href="https://agris.fao.org/search/en/records/65df92b06eef00c2cea3017c">a study of how the bean swells</a></li>
+    <li><a href="https://sca.coffee/sca-news/coffee-decoded-9-fresh-coffee">Specialty Coffee Association</a></li>
+    <li><a href="https://simonandbearns.coffee/en/blogs/kaffeeblog/coffee-degassing-how-long-to-rest-filter-coffee-and-espresso">Simon and Bearns on resting</a></li>
+    <li><a href="https://help.aeropress.com/en-US/whats-the-optimal-brewing-temperature-for-aeropress-coffee-makers-123212">AeroPress help</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
